@@ -11,7 +11,7 @@
 
 1. git clone vcpkg (https://github.com/Microsoft/vcpkg) 到 `本機git資料夾\vcpkg`
    * clone完成後，依照官方頁面教學，點兩下執行或開 cmd 在底下輸入檔名執行 vcpkg\bootstrap-vcpkg.bat
-   * 執行完成後會出現 `vcpkg\vcpkg.exe
+   * 執行完成後會出現 `vcpkg\vcpkg.exe`
    * 開啟cmd，執行`cd /d 本機Git資料夾\vcpkg`，再執行`vcpkg integrate install`
       * 正確會印出訊息 `Applied user-wide integration for this vcpkg root.` 
       * 如果出現 `Warning: integration was not applied`，則將整個vcpkg資料夾複製到 `C:\` ，再執行 `vcpkg integrate install` 。後面步驟的vcpkg路徑都要改成 `C:\vcpkg`  [[註1]](#remark)
