@@ -30,5 +30,5 @@
 `I have reinstalled vcpkg directly to the c-drive and now it is working, even if I don't know why. Thank you for the support.`
 
 ### Maintainer
-- [@namename2](https://github.com/name2name2)
+- [@name2name2](https://github.com/name2name2)
 - [@holishing](https://github.com/holishing)
