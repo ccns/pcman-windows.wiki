@@ -1,34 +1,44 @@
 # PCMan程式專案建置和執行：逐步解說
 
+## 前置作業：工具安裝與環境設定
+
+1. 建立一個本機資料夾可以放你的原始碼，這邊名字舉 **`%USERPROFILE%\source\repo\`** 為例，**請自行代換成你喜歡的資料夾路徑**
+   * 此資料夾建議都放在 `C:\` 底下任一子目錄，尤其是 **vcpkg**，若 vcpkg 裝在其他磁碟分割區可能踩到相關 bug [[註]](#remark)
+   * 請確保 `C:\` 有預留足夠剩餘空間，至少留 30~50 GiB 空間，100 GiB 更保險
+   * 若刻意把使用者目錄(放桌面/文件/下載等資料夾)的位置改到 `D:\` 或其他磁碟分割區者，請自己想辦法，本篇文章不提供解決方案
+
 1. 安裝 Visual Studio 2017/2019 (Community 即可)
-   * 請至官方網站下載： https://www.visualstudio.com/    
+   * 請至官方網站下載： https://visualstudio.microsoft.com
    * 安裝過程詢問到要安裝那些模組時，將C++有關的套件選項都勾起來安裝，依照安裝程式導引安裝完成
-   
-1. 建立一個本機資料夾 (建議在 `C:\` 底下，尤其是 `vcpkg` ) 可以放 git repository，以下將資料夾路徑代稱為 `<本機Git資料夾>`
+   * 安裝 Visual Studio 2019 者可參考 [此頁](/pcman-bbs/pcman-windows/wiki/vsconfig_2019) 匯入組態檔，節省套件找尋時間
 
-1. git clone pcman-windows (https://github.com/pcman-bbs/pcman-windows.git) 到 `<本機Git資料夾>\pcman-windows`
-   * 可以用 git 的 `git clone` 指令，或者 git 的相關 GUI 軟體的 clone 功能
+1. 安裝 Git for Windows (https://gitforwindows.org) 以利直接使用 git 指令方便之後操作
 
-1. git clone vcpkg (https://github.com/Microsoft/vcpkg) 到 `<本機git資料夾>\vcpkg`
-   * clone 完成後，依照官方頁面教學， 開啟 `cmd`，執行 `cd /d <本機Git資料夾>\vcpkg`，然後執行 `bootstrap-vcpkg.bat`
-   * 執行完成後會出現 `vcpkg.exe`
-   * 再執行 `vcpkg integrate install`
-      * 正確會印出訊息 `Applied user-wide integration for this vcpkg root.` 
-      * 如果出現 `Warning: integration was not applied`，則將整個 `vcpkg` 資料夾複製到 `C:\` ，再執行 `vcpkg integrate install` 。後面步驟執行 `vcpkg` 的路徑都要改成 `C:\vcpkg`  [[註1]](#remark)
-   * 執行 `vcpkg install cpprestsdk[default-features,websockets]:x86-windows` 以安裝相關套件
+1. 安裝 vcpkg 原始碼套件管理員
+   * 打開命令提示字元(cmd)，執行以下指令抓取 vcpkg 原始碼
+       - `git clone https://github.com/microsoft/vcpkg.git %USERPROFILE%\source\repo\vcpkg`
+   * 執行 `cd %USERPROFILE%\source\repo\vcpkg` 切換到該目錄下
+   * 執行 `bootstrap-vcpkg.bat` 執行安裝指令，完成後會出現 `vcpkg.exe`
+   * 同目錄下再執行 `vcpkg integrate install`，讓 Visual Studio 環境可以直接使用藉由 vcpkg 安裝好的套件
+       - 正確會印出訊息 `Applied user-wide integration for this vcpkg root.`
+   * 於同目錄下再執行 `vcpkg install cpprestsdk[default-features,websockets]:x86-windows` 以安裝相關套件
+
+## 專案抓取與建置
+
+1. 打開命令提示字元，執行以下指令抓取 PCMan 原始碼
+   * `git clone https://github.com/pcman-bbs/pcman-windows.git %USERPROFILE%\source\repo\pcman-windows`
 
 1. 建置執行 PCMan 專案
-   * 用 Visual Studio 開啟 `<本機Git資料夾>\pcman-windows\PCMan.sln`
-   * 開啟後等待 Visual Studio 載入，等到左下角訊息不再變動
+   * 用 Visual Studio 開啟 `%USERPROFILE%\source\repo\pcman-windows\PCMan.sln`，並等待載入結束
    * 在 Combo 專案 > 右鍵 > Build(建置) ，等待建置成功
    * 在 Lite 專案 > 右鍵 > Build(建置) ，等待建置成功
    * 在 Lite 或 Combo 專案 > 右鍵 > Set as StartUp Project(設定為起始專案) > 按下 F5 ， 即可執行出現 PCMan 的程式畫面
 
-### Remark
+### 附註
 
-[註1] :  https://github.com/Microsoft/vcpkg/issues/5956 提到
+[註] :  https://github.com/Microsoft/vcpkg/issues/5956 提到
 `I have reinstalled vcpkg directly to the c-drive and now it is working, even if I don't know why. Thank you for the support.`
 
-### Maintainer for this page
+### 本頁面維護者
 - [@name2name2](https://github.com/name2name2)
 - [@holishing](https://github.com/holishing)
