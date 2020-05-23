@@ -21,7 +21,8 @@
    * 執行 `bootstrap-vcpkg.bat` 執行安裝指令，完成後會出現 `vcpkg.exe`
    * 同目錄下再執行 `vcpkg integrate install`，讓 Visual Studio 環境可以直接使用藉由 vcpkg 安裝好的套件
        - 正確會印出訊息 `Applied user-wide integration for this vcpkg root.`
-   * 於同目錄下再執行 `vcpkg install cpprestsdk[default-features,websockets]:x86-windows` 以安裝相關套件
+   * 於同目錄下再執行以下指令以安裝相關套件：
+       - `vcpkg install cpprestsdk[default-features,websockets]:x86-windows`
 
 ## 專案抓取與建置
 
