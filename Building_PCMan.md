@@ -31,4 +31,4 @@
 
 ### Maintainer
 - [@namename2](https://github.com/name2name2)
-- @holishing(https://github.com/holishing)
+- [@holishing](https://github.com/holishing)
