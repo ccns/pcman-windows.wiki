@@ -18,7 +18,7 @@
 
 - 安裝 Git for Windows (https://gitforwindows.org) 以利直接使用 git 指令方便之後操作
 
-- 安裝 vcpkg 原始碼套件管理員
+- 安裝 vcpkg 原始碼套件管理員，並用它安裝 `cpprestsdk[default-features,websockets]` 套件
 
 <details>
 <summary>詳細步驟：</summary>
