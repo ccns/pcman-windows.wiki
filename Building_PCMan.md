@@ -24,12 +24,12 @@
 <summary>詳細步驟：</summary>
 
 1. 打開命令提示字元(cmd)，執行以下指令抓取 vcpkg 原始碼
-    - `git clone https://github.com/microsoft/vcpkg.git D:\source\repos\vcpkg`
-1. 執行 `cd /d D:\source\repos\vcpkg` 切換到該目錄下
+    - `git clone https://github.com/microsoft/vcpkg.git C:\Tools\vcpkg`
+1. 執行 `cd /d C:\Tools\vcpkg` 切換到該目錄下
 1. 執行 `bootstrap-vcpkg.bat` 執行安裝指令，完成後會出現 `vcpkg.exe`
 1. 同目錄下再執行 `vcpkg integrate install`，讓 Visual Studio 環境可以直接使用藉由 vcpkg 安裝好的套件
     - 正確會印出訊息 `Applied user-wide integration for this vcpkg root.`
-    - 若印出警告訊息 `Warning: integration was not applied`，則改成將 vcpkg 原始碼料夾複製到`C:\vcpkg`，再執行`cd /d C:\vcpkg`，再執行`vcpkg integrate install`，確定印出正確訊息 `Applied user-wide integration for this vcpkg root.`[[註]](#附註)
+    - 若在其他磁碟區(如：`D:\`)操作，印出警告訊息 `Warning: integration was not applied`，請將 vcpkg 原始碼料夾複製到`C:\`  任一子資料夾下，再於該資料夾下執行 `vcpkg integrate install` ，確定印出正確訊息 `Applied user-wide integration for this vcpkg root.` [[註]](#附註)
 1. 於同目錄下再執行以下指令以安裝相關套件：
     - `vcpkg install cpprestsdk[default-features,websockets]:x86-windows`
 
