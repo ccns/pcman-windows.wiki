@@ -2,10 +2,8 @@
 
 ## 前置作業：工具安裝與環境設定
 
-1. 建立一個本機資料夾可以放你的原始碼，這邊名字舉 **`%USERPROFILE%\source\repos\`** 為例，**請自行代換成你喜歡的資料夾路徑**
-   * **請確保 `C:\` 有預留足夠剩餘空間**，至少留 30~50 GiB 空間，100 GiB 以上更保險
-   * 此資料夾建議都放在 `C:\` 底下任一子目錄，尤其是 **vcpkg**，若 vcpkg 裝在其他磁碟分割區可能踩到相關 bug [[註]](#附註)
-   * 若刻意把使用者目錄(放桌面/文件/下載等資料夾)的位置改到 `D:\` 或其他磁碟分割區者，請自己想辦法，本篇文章不提供解決方案
+1. 建立一個本機資料夾可以放你的原始碼，這邊名字舉 **`D:\source\repos\`** 為例，**請自行代換成你喜歡的資料夾路徑**
+   * 請確保磁碟有預留足夠剩餘空間，至少留 30~50 GiB 空間，100 GiB 以上更保險
 
 1. 安裝 Visual Studio 2017/2019 (Community 即可)
    * 請至官方網站下載： https://visualstudio.microsoft.com
@@ -16,21 +14,23 @@
 
 1. 安裝 vcpkg 原始碼套件管理員
    * 打開命令提示字元(cmd)，執行以下指令抓取 vcpkg 原始碼
-       - `git clone https://github.com/microsoft/vcpkg.git %USERPROFILE%\source\repos\vcpkg`
-   * 執行 `cd %USERPROFILE%\source\repos\vcpkg` 切換到該目錄下
+       - `git clone https://github.com/microsoft/vcpkg.git D:\source\repos\vcpkg`
+   * 執行 `cd /d D:\source\repos\vcpkg` 切換到該目錄下
    * 執行 `bootstrap-vcpkg.bat` 執行安裝指令，完成後會出現 `vcpkg.exe`
    * 同目錄下再執行 `vcpkg integrate install`，讓 Visual Studio 環境可以直接使用藉由 vcpkg 安裝好的套件
        - 正確會印出訊息 `Applied user-wide integration for this vcpkg root.`
+       - 若印出警告訊息 `Warning: integration was not applied`，則改成將 vcpkg 原始碼料夾複製到`C:\vcpkg`，再執行`cd /d C:\vcpkg`，再執行`vcpkg integrate install`，確定印出正確訊息 `Applied user-wide integration for this vcpkg root.`[[註]](#附註)
+
    * 於同目錄下再執行以下指令以安裝相關套件：
        - `vcpkg install cpprestsdk[default-features,websockets]:x86-windows`
 
 ## 專案抓取與建置
 
 1. 打開命令提示字元，執行以下指令抓取 PCMan 原始碼
-   * `git clone https://github.com/pcman-bbs/pcman-windows.git %USERPROFILE%\source\repos\pcman-windows`
+   * `git clone https://github.com/pcman-bbs/pcman-windows.git D:\source\repos\pcman-windows`
 
 1. 建置執行 PCMan 專案
-   * 用 Visual Studio 開啟 `%USERPROFILE%\source\repos\pcman-windows\PCMan.sln`，並等待載入結束
+   * 用 Visual Studio 開啟 `D:\source\repos\pcman-windows\PCMan.sln`，並等待載入結束
    * 在 Combo 專案 > 右鍵 > Build(建置) ，等待建置成功
    * 在 Lite 專案 > 右鍵 > Build(建置) ，等待建置成功
    * 在 Lite 或 Combo 專案 > 右鍵 > Set as StartUp Project(設定為起始專案) > 按下 F5 ， 即可執行出現 PCMan 的程式畫面
